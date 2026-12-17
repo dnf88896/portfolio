@@ -30,15 +30,15 @@ function art(i){
 const dlg=$('dialog');
 function openItem(i){
  let [name,cat,tech,desc,scene,role,repo]=projects[i];
- $('#detail').innerHTML='<small>'+seq(i)+'　/　'+cat+'</small><h2 id="title">'+name+'</h2><small>'+tech+'</small><h3>使用场景</h3><p>'+scene+'</p><h3>我的工作</h3><p>'+role+'</p>'+(repo?'<a class="button" target="_blank" rel="noopener" href="https://github.com/dnf88896/'+repo+'">查看项目仓库 ↗</a>':'');
+ $('#detail').innerHTML='<small>'+seq(i)+'　/　'+cat+'</small><h2 id="title">'+name+'</h2><small>'+tech+'　·　'+statusText[i]+'</small><h3>使用场景</h3><p>'+scene+'</p><h3>我的工作</h3><p>'+role+'</p>'+(repo?'<a class="button" target="_blank" rel="noopener" href="https://github.com/dnf88896/'+repo+'">查看项目仓库 ↗</a>':'');
  gallery(i);dlg.showModal();dlg.scrollTop=0
 }
-$('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onclose=()=>dlg.querySelector('video')?.pause(); $('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 function show(cat){
  $('#grid').replaceChildren();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat));
  projects.forEach(([name,type,tech,desc],i)=>{
  if(cat!=='全部'&&cat!==type)return;
- let b=document.createElement('button');b.className='card c'+(i%3);b.innerHTML='<div class="cover"><small class="num"> / '+seq(i)+'</small>'+preview(i)+'</div><h3>'+name+'<span>↗</span></h3><p>'+desc+'</p><small>'+tech+'</small>';b.onclick=()=>openItem(i);$('#grid').append(b)
+ let b=document.createElement('button');b.className='card c'+(i%3);b.innerHTML='<div class="cover"><small class="num"> / '+seq(i)+'</small>'+preview(i)+'</div><h3>'+name+'<span>↗</span></h3><p>'+desc+'</p><small>'+statusText[i]+'</small>';b.onclick=()=>openItem(i);$('#grid').append(b)
  })
 }
 for(const cat of new Set(['全部',...projects.map(p=>p[1])])){let b=document.createElement('button');b.textContent=cat;b.onclick=()=>show(cat);$('#tabs').append(b)}show('全部')
